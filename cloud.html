@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genpact Israel | DevOps Onboarding Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0f172a',
+                        darkCard: '#1e293b',
+                        azureBlue: '#007fff',
+                        genpactTeal: '#00b4d8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap');
+        body { font-family: 'Rubik', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1e293b; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-100 min-h-screen flex flex-col antialiased">
+
+    <header class="border-b border-slate-800 bg-slate-900/50 backdrop-blur sticky top-0 z-40 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="p-2 bg-gradient-to-tr from-azureBlue to-genpactTeal rounded-lg text-white">
+                <i data-lucide="cloud-lightning" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">Genpact Israel</h1>
+                <p class="text-xs text-slate-400 font-mono">DevOps Department Portal</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-sm text-slate-400 font-mono bg-slate-800/50 px-3 py-1.5 rounded-md border border-slate-700/50">
+            <span>Memeber Count: 35</span>
+            <span class="text-slate-600">|</span>
+            <span>Stack: Azure / TF / ADO</span>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="lg:col-span-2 flex flex-col gap-6">
+            
+            <section class="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-800 rounded-xl p-6 relative overflow-hidden shadow-xl">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-azureBlue/10 rounded-full blur-2xl"></div>
+                <h2 class="text-2xl font-bold text-white mb-2">ברוך הבא למחלקת ה-DevOps! 🚀</h2>
+                <p class="text-slate-300 text-sm leading-relaxed max-w-2xl">
+                    הפורטל המרכזי שלנו נועד לעזור לך לעשות Onboarding מהיר, להכיר את 6 תתי-הצוותים במחלקה, להבין מי נגד מי ואיך הארכיטקטורה שלנו ב-Azure בנויה. עברו על הצוותים, צפו בסרטוני ההסבר, ובצעו את הבחנים האינטראקטיביים כדי לבדוק את הידע שלכם.
+                </p>
+            </section>
+
+            <section>
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="network" class="text-azureBlue w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold text-white">מפת הארכיטקטורה האנושית (Department Topology)</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="topology-grid">
+                    </div>
+            </section>
+        </div>
+
+        <div class="lg:col-span-1">
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-5 sticky top-24 shadow-xl flex flex-col h-[calc(100vh-140px)] min-h-[500px]">
+                <div class="flex items-center gap-2 mb-4 pb-3 border-b border-slate-800">
+                    <i data-lucide="trophy" class="text-amber-500 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold text-white">Onboarding Quizzes</h3>
+                </div>
+                
+                <div id="quiz-container" class="flex-1 flex flex-col justify-between custom-scrollbar overflow-y-auto">
+                    <div id="quiz-welcome" class="text-center py-8 my-auto">
+                        <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                            <i data-lucide="help-circle" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-white font-medium mb-1">מוכן לבחון את עצמך?</h4>
+                        <p class="text-xs text-slate-400 max-w-xs mx-auto mb-6">בחר צוות מתוך רשימת הבחנים למטה כדי להתחיל את האתגר.</p>
+                        
+                        <div class="flex flex-col gap-2">
+                            <button onclick="startQuiz('sre')" class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium rounded-lg transition-all flex justify-between items-center">
+                                <span>בחן חבילות SRE & Monitoring</span>
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="startQuiz('secops')" class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium rounded-lg transition-all flex justify-between items-center">
+                                <span>בחן אבטחת מידע ו-SecOps</span>
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-active" class="hidden flex-col justify-between h-full">
+                        <div>
+                            <div class="flex justify-between items-center mb-4 text-xs font-mono text-slate-400">
+                                <span id="quiz-team-title" class="text-azureBlue font-bold uppercase">TEAM</span>
+                                <span id="quiz-progress">שאלה 1 מתוך 3</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded-full mb-6 overflow-hidden">
+                                <div id="quiz-progress-bar" class="bg-gradient-to-r from-azureBlue to-genpactTeal h-1.5 w-1/3 transition-all duration-300"></div>
+                            </div>
+                            <h4 id="quiz-question-text" class="text-md font-medium text-white mb-4 leading-relaxed">טעינת שאלה...</h4>
+                            
+                            <div id="quiz-options" class="flex flex-col gap-3">
+                                </div>
+
+                            <div id="quiz-feedback" class="mt-4 p-3 rounded-lg border hidden text-xs leading-relaxed">
+                                </div>
+                        </div>
+
+                        <button id="quiz-next-btn" disabled onclick="nextQuestion()" class="w-full mt-6 py-3 bg-slate-800 text-slate-500 font-medium rounded-lg transition-all flex items-center justify-center gap-2 cursor-not-allowed">
+                            <span>המשך לשאלה הבאה</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div id="quiz-result" class="hidden text-center py-6 my-auto">
+                        <div id="result-icon-container" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            </div>
+                        <h4 id="result-title" class="text-xl font-bold text-white mb-1">עבודה מעולה!</h4>
+                        <p id="result-score" class="text-2xl font-mono font-bold text-genpactTeal my-4">3 / 3</p>
+                        <p id="result-desc" class="text-xs text-slate-400 max-w-xs mx-auto mb-6">השלמת בהצלחה את הבוחן עבור צוות זה.</p>
+                        <button onclick="resetQuizView()" class="py-2.5 px-6 bg-slate-800 hover:bg-slate-700 text-sm font-medium rounded-lg transition-all border border-slate-700">
+                            חזרה לתפריט הראשי
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="team-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col custom-scrollbar transform scale-95 transition-transform duration-300">
+            <div class="p-6 border-b border-slate-800 flex justify-between items-start">
+                <div class="flex items-center gap-3">
+                    <div id="modal-team-icon" class="p-2.5 bg-slate-800 rounded-lg text-azureBlue">
+                        </div>
+                    <div>
+                        <h3 id="modal-team-name" class="text-xl font-bold text-white">שם הצוות</h3>
+                        <p id="modal-team-lead" class="text-xs text-slate-400 font-mono mt-0.5">ראש צוות: טעינה...</p>
+                    </div>
+                </div>
+                <button onclick="closeModal()" class="p-1.5 hover:bg-slate-800 rounded-lg text-slate-400 hover:text-white transition-all">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6">
+                <div>
+                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 font-mono">סרטון היכרות מחלקתי</h4>
+                    <div class="aspect-video bg-slate-950 rounded-lg border border-slate-800 flex flex-col items-center justify-center p-4 relative group overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+                        <i data-lucide="play-circle" class="w-12 h-12 text-azureBlue/80 group-hover:text-azureBlue group-hover:scale-110 transition-all z-20 cursor-pointer"></i>
+                        <span class="text-xs text-slate-400 mt-2 z-20 font-mono">Microsoft Stream Video Player Placeholder</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 font-mono">תחומי אחריות וטכנולוגיות</h4>
+                    <ul id="modal-team-tasks" class="space-y-2 text-sm text-slate-300 list-disc list-inside">
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800/60 bg-slate-950/40 p-4 text-center text-xs text-slate-500 font-mono">
+        &copy; 2026 Genpact Israel DevOps Department Hub. Powered by AI & Copilot.
+    </footer>
+
+    <script>
+        // --- Data Layer (Teams & Quizzes Configurations) ---
+        const teamsData = [
+            {
+                id: 'deployment',
+                name: 'DevOps Deployment',
+                lead: 'ישראל ישראלי',
+                icon: 'rocket',
+                desc: 'אחראים על ה-CI/CD Pipelines ב-Azure DevOps, ניהול הריליסים וארכיטקטורת ה-Pipelines בארגון.',
+                tasks: ['בנייה ותחזוקה של Azure Pipelines (YAML)', 'ניהול Artifacts ו-Package Feeds', 'תמיכה בצוותי הפיתוח בהטמעות פרודקשן', 'ניהול סביבות Staging/Production']
+            },
+            {
+                id: 'sre',
+                name: 'SRE (Site Reliability)',
+                lead: 'משה כהן',
+                icon: 'activity',
+                desc: 'צוות יציבות המערכת, מוניטורינג, ביצועים, טיפול באלרטים ואינסידנטים בזמן אמת.',
+                tasks: ['ניהול מערכי Monitoring (Azure Monitor, Log Analytics)', 'הגדרת Alerts ו-Dashboards חכמים', 'ניתוח ביצועים ו-SLA/SLO', 'ניהול פוסט-מורטם ואירועי קריסה קריטיים']
+            },
+            {
+                id: 'sysadmin',
+                name: 'System Admin',
+                lead: 'דוד לוי',
+                icon: 'server',
+                desc: 'ניהול ה-OS, מערכות ההפעלה, הרשאות IAM באז'ור, סרטיפיקטים ושרתים וירטואליים.',
+                tasks: ['ניהול מערכות הפעלה Linux/Windows', 'ניהול זהויות והרשאות (Azure AD / Entra ID)', 'תחזוקת שרתי ליבה ואינטגרציות פנים ארגוניות', 'ניהול וחידוש SSL/TLS Certificates']
+            },
+            {
+                id: 'techops',
+                name: 'TechOps',
+                lead: 'אלון מזרחי',
+                icon: 'cpu',
+                desc: 'תמיכה טכנית אפליקטיבית, אוטומציה של תהליכים פנימיים ופתרון בעיות רוחביות.',
+                tasks: ['כתיבת סקריפטים לאוטומציה (PowerShell, Bash, Python)', 'תמיכה טכנית במוצרים ובאפליקציות החברה', 'תחזוקה שוטפת של כלי פרודוקטיביות מחלקתיים', 'ניהול תקלות Tier 2/3']
+            },
+            {
+                id: 'secops',
+                name: 'SecOps',
+                lead: 'שירה אברהם',
+                icon: 'shield-check',
+                desc: 'אבטחת המידע בענן, ניהול סודות, סריקת פגיעויות בקוד (SCA/SAST) והקשחת תשתיות.',
+                tasks: ['ניהול סודות והצפנות ב-Azure Key Vault', 'סריקת פגיעויות תשתית וקוד (Checkmarx, Trivy)', 'הטמעת פוליסי ארגוני (Azure Policy)', 'ניהול רשתות מאובטחות והרשאות Zero-Trust']
+            },
+            {
+                id: 'network',
+                name: 'Network Team',
+                lead: 'יוסי רוזן',
+                icon: 'hub',
+                desc: 'ניהול תשתית הרשת בענן ובמשרדים, ניתובים, Firewall וחיבוריות מאובטחת.',
+                tasks: ['ניהול Azure Virtual Networks (VNETs) ו-Peering', 'ניהול רשתות ארגוניות ו-ExpressRoute / VPN Gates', 'קינפוג והגדרת Azure Firewall ו-NSGs', 'ניהול DNS ארגוני וניתובים מורכבים']
+            }
+        ];
+
+        const quizzesData = {
+            sre: {
+                teamName: "SRE & Monitoring",
+                questions: [
+                    {
+                        q: "איזה שירות של Azure משמש כליבה לאיסוף ושמירת לוגים ומטריקות מכלל תשתית ה-DevOps שלנו?",
+                        options: [
+                            "Azure Key Vault",
+                            "Azure Log Analytics Workspace",
+                            "Azure Storage Account Table",
+                            "Azure App Service"
+                        ],
+                        correct: 1,
+                        explanation: "נכון! Log Analytics Workspace הוא המרכז (SST) שאליו מתנקזים כל ה-Diagnostic Logs והמטריקות ב-Azure לצורך ניתוח חכם."
+                    },
+                    {
+                        q: "מה ההבדל העקרוני בין SLO ל-SLA בעולם ה-SRE?",
+                        options: [
+                            "אין הבדל, שניהם מונחים זהים לחלוטין.",
+                            "SLA הוא היעד הפנימי של הצוות, ו-SLO הוא ההתחייבות המשפטית ללקוח.",
+                            "SLO הוא יעד הביצועים הפנימי שהצוות שואף אליו, בעוד ש-SLA הוא החוזה המשפטי מול הלקוח הכולל פיצויים.",
+                            "SLO מודד רק זמינות רשת ו-SLA מודד זמינות שרתים."
+                        ],
+                        correct: 2,
+                        explanation: "בול! SLO (Objective) הוא מטרה פנימית. אם מפרים SLA (Agreement), החברה עלולה לשלם פיצויים כספיים ללקוח."
+                    }
+                ]
+            },
+            secops: {
+                teamName: "SecOps",
+                questions: [
+                    {
+                        q: "מהו הכלי המומלץ והמאובטח ביותר ב-Azure לשמירה ושליפה של קונפיגורציות רגישות, סרטיפיקטים וסיסמאות של ה-Pipelines?",
+                        options: [
+                            "לשמור אותם כקובץ טקסט פשוט ב-Repository של Azure DevOps",
+                            "Azure Key Vault",
+                            "Azure App Configuration ללא הצפנה",
+                            "בתוך משתני סביבה (Environment Variables) מקומיים של השרת"
+                        ],
+                        correct: 1,
+                        explanation: "מעולה! Azure Key Vault מאפשר הצפנה מנוהלת, בקרת גישה הדוקה (RBAC) ולוג מפורט על כל שליפת סוד."
+                    },
+                    {
+                        q: "כיצד אנו מוודאים שקוד ה-Terraform שלנו אינו מכיל חריגות אבטחה או פגיעות (Vulnerabilities) לפני שהוא מיושם בפרודקשן?",
+                        options: [
+                            "הרצת סורק סטטי (כמו Checkov או Tfsec) כשלב (Task) בתוך ה-Azure DevOps Pipeline",
+                            "אנחנו סומכים על כך שהמפתח בדק את זה ידנית במחשב שלו",
+                            "בדיקה של צוות ה-Network לאחר ה-Deployment",
+                            "לא ניתן לבדוק קוד Terraform לפני הריצה"
+                        ],
+                        correct: 0,
+                        explanation: "מדויק! Shift Left Security משמעותו הטמעת כלי בדיקה אוטומטיים (SAST ל-IaC) ישירות בתוך ה-CI Pipeline."
+                    }
+                ]
+            }
+        };
+
+        // --- App State ---
+        let activeQuiz = null;
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let selectedOptionIdx = null;
+
+        // --- DOM Init ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTopology();
+            lucide.createIcons();
+        });
+
+        // --- Render UI Components ---
+        function renderTopology() {
+            const grid = document.getElementById('topology-grid');
+            grid.innerHTML = teamsData.map(team => `
+                <div onclick="openModal('${team.id}')" class="bg-slate-900 border border-slate-800/80 hover:border-azureBlue/50 p-5 rounded-xl cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-lg group flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="p-2 bg-slate-800 rounded-lg text-slate-400 group-hover:text-azureBlue group-hover:bg-slate-800/80 transition-all">
+                                <i data-lucide="${team.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="text-[10px] font-mono text-slate-500 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">TEAM HUB</span>
+                        </div>
+                        <h4 class="text-md font-bold text-white group-hover:text-azureBlue transition-colors">${team.name}</h4>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2">${team.desc}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-4 pt-3 border-t border-slate-800/60 text-xs text-slate-500 font-mono">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                        <span>Lead: ${team.lead}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- Modal Handlers ---
+        function openModal(teamId) {
+            const team = teamsData.find(t => t.id === teamId);
+            if (!team) return;
+
+            document.getElementById('modal-team-name').innerText = team.name;
+            document.getElementById('modal-team-lead').innerText = `ראש צוות: ${team.lead}`;
+            document.getElementById('modal-team-icon').innerHTML = `<i data-lucide="${team.icon}" class="w-6 h-6"></i>`;
+            
+            const tasksList = document.getElementById('modal-team-tasks');
+            tasksList.innerHTML = team.tasks.map(task => `<li>${task}</li>`).join('');
+
+            const modal = document.getElementById('team-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+            
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('team-modal');
+            modal.classList.add('opacity-0');
+            modal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // --- Quiz Engine Logic ---
+        function startQuiz(teamKey) {
+            activeQuiz = quizzesData[teamKey];
+            if (!activeQuiz) {
+                alert("בחן עבור צוות זה נמצא כעת בפיתוח ב-Pipeline של הדוגמה! נסה את SRE או SecOps.");
+                return;
+            }
+            currentQuestionIdx = 0;
+            score = 0;
+            
+            document.getElementById('quiz-welcome').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            document.getElementById('quiz-team-title').innerText = activeQuiz.teamName;
+            
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOptionIdx = null;
+            const qData = activeQuiz.questions[currentQuestionIdx];
+            
+            // Progress Bar & Counter
+            const total = activeQuiz.questions.length;
+            document.getElementById('quiz-progress').innerText = `שאלה ${currentQuestionIdx + 1} מתוך ${total}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIdx + 1) / total) * 100}%`;
+            
+            // Question Text
+            document.getElementById('quiz-question-text').innerText = qData.q;
+            
+            // Feedback Reset
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.classList.add('hidden');
+            feedbackBox.className = "mt-4 p-3 rounded-lg border hidden text-xs leading-relaxed";
+
+            // Options Build
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = qData.options.map((opt, idx) => `
+                <button onclick="selectOption(${idx})" class="quiz-opt-btn w-full text-right p-3 bg-slate-800 hover:bg-slate-700/70 border border-slate-700 rounded-lg text-sm text-slate-200 transition-all flex items-center justify-between group">
+                    <span>${opt}</span>
+                    <div class="w-4 h-4 rounded-full border border-slate-500 flex items-center justify-center group-hover:border-azureBlue transition-all">
+                        <div class="w-2 h-2 rounded-full bg-azureBlue opacity-0 transition-all"></div>
+                    </div>
+                </button>
+            `).join('');
+
+            // Reset Next Button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "w-full mt-6 py-3 bg-slate-800 text-slate-500 font-medium rounded-lg transition-all flex items-center justify-center gap-2 cursor-not-allowed";
+        }
+
+        function selectOption(idx) {
+            if (selectedOptionIdx !== null) return; // Prevent double clicking
+            selectedOptionIdx = idx;
+            
+            const qData = activeQuiz.questions[currentQuestionIdx];
+            const buttons = document.querySelectorAll('.quiz-opt-btn');
+            const feedbackBox = document.getElementById('quiz-feedback');
+            
+            // Disable options visual states & show selected radio
+            buttons.forEach((btn, bIdx) => {
+                btn.removeAttribute('onclick');
+                if (bIdx === idx) {
+                    btn.querySelector('.rounded-full div').classList.remove('opacity-0');
+                }
+            });
+
+            // Evaluation
+            if (idx === qData.correct) {
+                score++;
+                buttons[idx].classList.remove('border-slate-700', 'bg-slate-800');
+                buttons[idx].classList.add('border-emerald-500/50', 'bg-emerald-950/30', 'text-emerald-400');
+                
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.classList.add('border-emerald-800/50', 'bg-emerald-950/20', 'text-emerald-400');
+                feedbackBox.innerHTML = `<strong>תשובה נכונה!</strong> ${qData.explanation}`;
+            } else {
+                buttons[idx].classList.remove('border-slate-700', 'bg-slate-800');
+                buttons[idx].classList.add('border-rose-500/50', 'bg-rose-950/30', 'text-rose-400');
+                
+                // Show where the correct answer was
+                buttons[qData.correct].classList.remove('border-slate-700', 'bg-slate-800');
+                buttons[qData.correct].classList.add('border-emerald-500/30', 'bg-emerald-950/10', 'text-emerald-500');
+
+                feedbackBox.classList.remove('hidden');
+                feedbackBox.classList.add('border-rose-800/50', 'bg-rose-950/20', 'text-rose-400');
+                feedbackBox.innerHTML = `<strong>תשובה שגויה.</strong> ${qData.explanation}`;
+            }
+
+            // Unlock Next Button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "w-full mt-6 py-3 bg-azureBlue hover:bg-blue-600 text-white font-medium rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-blue-500/10";
+            
+            // Adjust text if final question
+            if (currentQuestionIdx === activeQuiz.questions.length - 1) {
+                nextBtn.querySelector('span').innerText = "סיום הבוחן וצפייה בתוצאות";
+            } else {
+                nextBtn.querySelector('span').innerText = "המשך לשאלה הבאה";
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < activeQuiz.questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            const resultScreen = document.getElementById('quiz-result');
+            resultScreen.classList.remove('hidden');
+            
+            const total = activeQuiz.questions.length;
+            document.getElementById('result-score').innerText = `${score} / ${total}`;
+            
+            const iconContainer = document.getElementById('result-icon-container');
+            const title = document.getElementById('result-title');
+            const desc = document.getElementById('result-desc');
+
+            if (score === total) {
+                iconContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 bg-emerald-950 text-emerald-400 border border-emerald-800";
+                iconContainer.innerHTML = `<i data-lucide="check-circle-2" class="w-10 h-10"></i>`;
+                title.innerText = "אלוף! ציון מושלם 🎯";
+                desc.innerText = "הבנת לחלוטין את הסטנדרטים ושיטות העבודה של הצוות. מוכן לפרודקשן!";
+            } else {
+                iconContainer.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 bg-amber-950 text-amber-400 border border-amber-800";
+                iconContainer.innerHTML = `<i data-lucide="award" class="w-10 h-10"></i>`;
+                title.innerText = "עבודה טובה!";
+                desc.innerText = "עברת את הבוחן, אך מומלץ לעבור שוב על מסמכי ה-Wiki והווידאו של הצוות כדי לסגור פערים.";
+            }
+            lucide.createIcons();
+        }
+
+        function resetQuizView() {
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-welcome').classList.remove('hidden');
+            activeQuiz = null;
+        }
+    </script>
+</body>
+</html>
